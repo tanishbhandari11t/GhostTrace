@@ -36,13 +36,11 @@ class GhostTraceApp(App[None]):
         self._state: CockpitState | None = None
 
     def compose(self) -> ComposeResult:
-        # Header
         with Horizontal(id="header"):
-            yield Label("👻 GhostTrace  [dim]See what really happened.[/dim]", id="header-brand")
+            yield Label("GhostTrace  See what really happened.", id="header-brand")
             yield Label("", id="header-meta")
-            yield Label("● Local Mode | No API Key Required", id="header-local")
+            yield Label("Local | No API Key", id="header-local")
 
-        # Fail banner
         with Horizontal(id="fail-banner"):
             yield Label("No session loaded", id="fail-text")
             with Horizontal(id="fail-actions"):
@@ -50,22 +48,16 @@ class GhostTraceApp(App[None]):
                 yield Button("Compare", id="btn-compare", variant="primary")
                 yield Button("Export", id="btn-export", variant="primary")
 
-        # Body
         with Horizontal(id="body"):
             with Vertical(id="sidebar"):
-                yield Static("  ◆ Debug Session", classes="nav-item active")
-                yield Static("  ○ Trace Explorer", classes="nav-item")
-                yield Static("  ○ Compare Runs", classes="nav-item")
-                yield Static("  ○ Performance", classes="nav-item")
-                yield Static("  ○ Settings", classes="nav-item")
-                yield Static("  ○ About", classes="nav-item")
+                yield Static(" Debug Session", classes="nav-item active")
+                yield Static(" Trace Explorer", classes="nav-item")
+                yield Static(" Compare Runs", classes="nav-item")
+                yield Static(" Settings", classes="nav-item")
                 yield Static("LAST RUNS", classes="sidebar-title")
                 yield ListView(id="session-list")
                 yield Static(
-                    "[bold cyan]Try Trace Diff[/bold cyan]\n"
-                    "Compare pass vs fail and\n"
-                    "find where runs diverged.\n"
-                    "[dim]Ctrl+D[/dim]",
+                    "[cyan]Trace Diff[/cyan]\nPass vs fail · Ctrl+D",
                     id="promo",
                 )
 
@@ -73,45 +65,49 @@ class GhostTraceApp(App[None]):
                 with Horizontal(id="mid"):
                     with Vertical(id="code-panel"):
                         yield Static("", id="code-tabs")
-                        yield RichLog(id="code-view", highlight=False, markup=True, wrap=False)
+                        yield RichLog(
+                            id="code-view",
+                            highlight=False,
+                            markup=True,
+                            wrap=False,
+                            max_lines=200,
+                        )
                         yield Static("", id="error-box")
 
                     with Vertical(id="right-panel"):
                         with Vertical(id="trace-panel"):
                             yield Static(" TRACE EXPLORER", classes="panel-title")
-                            yield RichLog(id="trace-tree", markup=True, wrap=False)
+                            yield RichLog(id="trace-tree", markup=True, wrap=False, max_lines=80)
                         with Vertical(id="vars-panel"):
-                            yield Static(" VARIABLES @ ERROR", classes="panel-title")
-                            yield RichLog(id="vars-table", markup=True, wrap=False)
+                            yield Static(" VARIABLES", classes="panel-title")
+                            yield RichLog(id="vars-table", markup=True, wrap=False, max_lines=80)
 
                 yield Static("", id="timeline")
 
                 with Horizontal(id="bottom"):
                     with Vertical(id="diff-panel"):
-                        yield Static(" TRACE DIFF (Pass vs Fail)", classes="panel-title")
-                        yield RichLog(id="diff-body", markup=True, wrap=True)
+                        yield Static(" TRACE DIFF", classes="panel-title")
+                        yield RichLog(id="diff-body", markup=True, wrap=True, max_lines=40)
                     with Vertical(id="insights-panel"):
                         yield Static(" INSIGHTS", classes="panel-title")
-                        yield RichLog(id="insights-body", markup=True, wrap=True)
+                        yield RichLog(id="insights-body", markup=True, wrap=True, max_lines=40)
                     with Vertical(id="actions-panel"):
-                        yield Static(" QUICK ACTIONS", classes="panel-title")
+                        yield Static(" ACTIONS", classes="panel-title")
                         with Vertical(id="actions-grid"):
-                            yield Button("View Call Graph", id="act-graph")
-                            yield Button("Open in Editor", id="act-editor")
-                            yield Button("Explain Error", id="act-explain")
-                            yield Button("Compare Prev", id="act-compare")
-                            yield Button("Generate Report", id="act-report")
+                            yield Button("Call Graph", id="act-graph")
+                            yield Button("Editor", id="act-editor")
+                            yield Button("Explain", id="act-explain")
+                            yield Button("Compare", id="act-compare")
+                            yield Button("Report", id="act-report")
                             yield Button("Refresh", id="act-refresh")
 
         with Horizontal(id="footer-bar"):
-            yield Label(
-                "Ctrl+R Re-run  │  Ctrl+D Trace Diff  │  Ctrl+E Editor  │  F5 Refresh  │  Q Quit"
-            )
-            yield Label("● Ready", id="footer-ready")
+            yield Label("F5 Refresh | Ctrl+D Diff | Ctrl+E Editor | Q Quit")
+            yield Label("Ready", id="footer-ready")
 
     def on_mount(self) -> None:
         self.query_one("#header-meta", Label).update(
-            f"Python {self.data.state.python_version}   Project: {self.data.state.project_name}"
+            f"Py {self.data.state.python_version}  {self.data.state.project_name}"
         )
         self.action_refresh()
 
@@ -177,10 +173,11 @@ class GhostTraceApp(App[None]):
                 target = state.active.test_nodeid.split("::")[-1]
             msg = fail.get("message") or ""
             et = fail.get("exception_type") or "Failure"
-            fail_text.update(f"Test Failed: {target}   {et}: {msg}")
+            short = (msg[:72] + "…") if len(msg) > 72 else msg
+            fail_text.update(f"Failed: {target}  {et}: {short}")
         else:
             banner.add_class("ok")
-            fail_text.update(f"Session OK: {state.active.session_id}  exit={state.active.exit_code}")
+            fail_text.update(f"OK: {state.active.session_id}  exit={state.active.exit_code}")
 
         self._render_code(state)
         self._render_trace(state)
@@ -201,10 +198,10 @@ class GhostTraceApp(App[None]):
         if not lines:
             log.write("[dim]Source file not found on disk.[/dim]")
         else:
-            # Show a window around the failure line
+            # Compact window around the failure line so the panel fits.
             focus = int(fail_line) if fail_line else max(1, len(lines) // 2)
-            start = max(1, focus - 12)
-            end = min(len(lines), focus + 12)
+            start = max(1, focus - 8)
+            end = min(len(lines), focus + 8)
             for lineno in range(start, end + 1):
                 text = lines[lineno - 1]
                 inline = state.inline_values.get(lineno, [])
