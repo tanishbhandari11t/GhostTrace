@@ -1,0 +1,258 @@
+/* GhostTrace cockpit — cyberpunk dark + neon purple/cyan/red */
+
+Screen {
+    background: #050508;
+    color: #e2e8f0;
+}
+
+#root {
+    layout: vertical;
+    height: 100%;
+}
+
+/* ── Header ─────────────────────────────────────────── */
+#header {
+    dock: top;
+    height: 3;
+    background: #0c0a12;
+    border-bottom: tall #2e1065;
+    padding: 0 1;
+}
+
+#header-brand {
+    width: 1fr;
+    color: #c084fc;
+    text-style: bold;
+}
+
+#header-meta {
+    width: auto;
+    color: #67e8f9;
+    padding: 0 2;
+}
+
+#header-local {
+    width: auto;
+    color: #4ade80;
+}
+
+/* ── Fail banner ────────────────────────────────────── */
+#fail-banner {
+    height: 3;
+    background: #450a0a;
+    border: tall #ef4444;
+    color: #fecaca;
+    padding: 0 1;
+}
+
+#fail-banner.ok {
+    background: #052e16;
+    border: tall #22c55e;
+    color: #bbf7d0;
+}
+
+#fail-actions {
+    dock: right;
+    width: auto;
+    layout: horizontal;
+}
+
+#fail-actions Button {
+    margin-left: 1;
+    background: #5b21b6;
+    color: #f5f3ff;
+    border: none;
+    min-width: 10;
+}
+
+#fail-actions Button:hover {
+    background: #7c3aed;
+}
+
+/* ── Body ───────────────────────────────────────────── */
+#body {
+    height: 1fr;
+    layout: horizontal;
+}
+
+/* Sidebar */
+#sidebar {
+    width: 24;
+    background: #08060e;
+    border-right: tall #1e1b4b;
+    padding: 1 0;
+}
+
+.nav-item {
+    padding: 0 1;
+    height: 1;
+    color: #94a3b8;
+}
+
+.nav-item.active {
+    color: #22d3ee;
+    text-style: bold;
+    background: #1e1b4b;
+}
+
+.sidebar-title {
+    padding: 1 1 0 1;
+    color: #64748b;
+    text-style: bold;
+}
+
+#session-list {
+    height: auto;
+    max-height: 12;
+    padding: 0 1;
+}
+
+#session-list ListItem {
+    padding: 0 1;
+}
+
+#promo {
+    dock: bottom;
+    margin: 1;
+    padding: 1;
+    background: #0f172a;
+    border: tall #0891b2;
+    color: #a5f3fc;
+    height: 6;
+}
+
+/* Center + right */
+#main-col {
+    width: 1fr;
+    layout: vertical;
+}
+
+#mid {
+    height: 1fr;
+    layout: horizontal;
+}
+
+#code-panel {
+    width: 3fr;
+    border: tall #312e81;
+    background: #07070c;
+    margin: 0 1 0 0;
+}
+
+#code-tabs {
+    height: 1;
+    color: #94a3b8;
+    padding: 0 1;
+    background: #0f0a1a;
+}
+
+#code-view {
+    height: 1fr;
+    padding: 0 1;
+}
+
+#error-box {
+    height: auto;
+    max-height: 4;
+    background: #3f0a0a;
+    border: tall #ef4444;
+    color: #fecaca;
+    margin: 0 1 1 1;
+    padding: 0 1;
+}
+
+#right-panel {
+    width: 34;
+    layout: vertical;
+}
+
+#trace-panel, #vars-panel {
+    border: tall #312e81;
+    background: #07070c;
+    height: 1fr;
+    margin-bottom: 1;
+}
+
+.panel-title {
+    background: #1e1b4b;
+    color: #c084fc;
+    text-style: bold;
+    padding: 0 1;
+    height: 1;
+}
+
+#trace-tree, #vars-table {
+    height: 1fr;
+    padding: 0 1;
+}
+
+/* Timeline */
+#timeline {
+    height: 5;
+    border: tall #312e81;
+    background: #07070c;
+    margin: 0 0 1 0;
+    padding: 0 1;
+}
+
+#timeline-bar {
+    color: #22d3ee;
+}
+
+/* Bottom */
+#bottom {
+    height: 12;
+    layout: horizontal;
+}
+
+#diff-panel, #insights-panel, #actions-panel {
+    width: 1fr;
+    border: tall #312e81;
+    background: #07070c;
+    margin-right: 1;
+    padding: 0 1;
+}
+
+#actions-panel {
+    margin-right: 0;
+}
+
+#actions-grid {
+    layout: grid;
+    grid-size: 2;
+    grid-gutter: 1;
+    height: auto;
+    padding: 1 0;
+}
+
+#actions-grid Button {
+    background: #1e1b4b;
+    color: #e9d5ff;
+    border: none;
+    width: 100%;
+}
+
+#actions-grid Button:hover {
+    background: #5b21b6;
+}
+
+/* Footer */
+#footer-bar {
+    dock: bottom;
+    height: 1;
+    background: #0c0a12;
+    color: #64748b;
+    padding: 0 1;
+}
+
+#footer-ready {
+    dock: right;
+    color: #4ade80;
+}
+
+.muted { color: #64748b; }
+.ok { color: #4ade80; }
+.bad { color: #f87171; }
+.warn { color: #fbbf24; }
+.cyan { color: #22d3ee; }
+.purple { color: #c084fc; }

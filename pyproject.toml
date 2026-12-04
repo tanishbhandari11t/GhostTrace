@@ -1,0 +1,52 @@
+[build-system]
+requires = ["setuptools>=69", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "ghosttrace"
+version = "0.1.0"
+description = "Local-first runtime intelligence and trace debugging for Python"
+readme = "README.md"
+requires-python = ">=3.11"
+license = { text = "MIT" }
+authors = [{ name = "GhostTrace" }]
+keywords = ["debugging", "tracing", "observability", "pytest", "mcp"]
+dependencies = [
+    "typer>=0.12",
+    "rich>=13.7",
+    "pydantic>=2.6",
+    "textual>=0.80",
+]
+
+[project.optional-dependencies]
+dev = [
+    "pytest>=8.0",
+    "pytest-cov>=5.0",
+]
+mcp = [
+    "mcp>=1.2,<2",
+]
+ui = [
+    "textual>=0.80",
+]
+
+[project.scripts]
+ghosttrace = "ghosttrace.cli.main:app"
+ghosttrace-mcp = "ghosttrace.mcp.server:main"
+
+[project.entry-points.pytest11]
+ghosttrace = "ghosttrace.pytest_plugin.plugin"
+
+[tool.setuptools.packages.find]
+include = ["ghosttrace*"]
+
+[tool.setuptools.package-data]
+ghosttrace = ["tui/*.tcss"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+pythonpath = ["."]
+
+[tool.coverage.run]
+source = ["ghosttrace"]
+omit = ["ghosttrace/cli/*"]

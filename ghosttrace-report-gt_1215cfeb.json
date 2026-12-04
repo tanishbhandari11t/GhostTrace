@@ -1,0 +1,168 @@
+{
+  "session_id": "gt_1215cfeb",
+  "status": "failed",
+  "exit_code": 1,
+  "target": "C:\\Users\\tanis\\Desktop\\GhostTrace\\examples\\broken_checkout\\checkout.py",
+  "event_count": 21,
+  "snapshot_count": 2,
+  "failure": {
+    "kind": "assertion_failure",
+    "exception_type": "AssertionError",
+    "message": "Expected a positive checkout total, got -600.0",
+    "file": "C:\\Users\\tanis\\Desktop\\GhostTrace\\examples\\broken_checkout\\checkout.py",
+    "line": 24,
+    "function": "main",
+    "location": "checkout.py:24",
+    "event_id": 14,
+    "uncaught": true,
+    "call_chain": [
+      "<module>",
+      "main"
+    ]
+  },
+  "call_chain": [
+    "<module>",
+    "main"
+  ],
+  "call_tree_text": "<module>()  ! AssertionError\n  main()  ! AssertionError\n    checkout()\n      <genexpr>()\n      <genexpr>()\n      <genexpr>()\n      calculate_discount()",
+  "variables": [
+    {
+      "name": "cart",
+      "value": [
+        {
+          "name": "laptop",
+          "price": 900.0
+        },
+        {
+          "name": "dock",
+          "price": 300.0
+        }
+      ],
+      "redacted": false,
+      "truncated": false,
+      "function": "main",
+      "file": "C:\\Users\\tanis\\Desktop\\GhostTrace\\examples\\broken_checkout\\checkout.py",
+      "line": 24,
+      "snapshot_id": 1
+    },
+    {
+      "name": "total",
+      "value": -600.0,
+      "redacted": false,
+      "truncated": false,
+      "function": "main",
+      "file": "C:\\Users\\tanis\\Desktop\\GhostTrace\\examples\\broken_checkout\\checkout.py",
+      "line": 24,
+      "snapshot_id": 1
+    }
+  ],
+  "suspicious": [
+    {
+      "name": "total",
+      "value": -600.0,
+      "reason": "negative total often indicates an invalid money/quantity state",
+      "confidence": "heuristic",
+      "function": "main",
+      "file": "C:\\Users\\tanis\\Desktop\\GhostTrace\\examples\\broken_checkout\\checkout.py",
+      "line": 24
+    }
+  ],
+  "recent_events": [
+    {
+      "event_id": 3,
+      "type": "function_call",
+      "function": "main",
+      "file": "checkout.py",
+      "line": 17
+    },
+    {
+      "event_id": 4,
+      "type": "function_call",
+      "function": "checkout",
+      "file": "checkout.py",
+      "line": 10
+    },
+    {
+      "event_id": 5,
+      "type": "function_call",
+      "function": "<genexpr>",
+      "file": "checkout.py",
+      "line": 11
+    },
+    {
+      "event_id": 6,
+      "type": "function_return",
+      "function": "<genexpr>",
+      "file": "checkout.py",
+      "line": 11,
+      "return_type": "float"
+    },
+    {
+      "event_id": 7,
+      "type": "function_call",
+      "function": "<genexpr>",
+      "file": "checkout.py",
+      "line": 11
+    },
+    {
+      "event_id": 8,
+      "type": "function_return",
+      "function": "<genexpr>",
+      "file": "checkout.py",
+      "line": 11,
+      "return_type": "float"
+    },
+    {
+      "event_id": 9,
+      "type": "function_call",
+      "function": "<genexpr>",
+      "file": "checkout.py",
+      "line": 11
+    },
+    {
+      "event_id": 10,
+      "type": "function_return",
+      "function": "<genexpr>",
+      "file": "checkout.py",
+      "line": 11,
+      "return_type": "NoneType"
+    },
+    {
+      "event_id": 11,
+      "type": "function_call",
+      "function": "calculate_discount",
+      "file": "checkout.py",
+      "line": 4
+    },
+    {
+      "event_id": 12,
+      "type": "function_return",
+      "function": "calculate_discount",
+      "file": "checkout.py",
+      "line": 6,
+      "return_type": "float"
+    },
+    {
+      "event_id": 13,
+      "type": "function_return",
+      "function": "checkout",
+      "file": "checkout.py",
+      "line": 14,
+      "return_type": "float"
+    },
+    {
+      "event_id": 14,
+      "type": "exception",
+      "function": "main",
+      "file": "checkout.py",
+      "line": 24,
+      "exception_type": "AssertionError",
+      "message": "Expected a positive checkout total, got -600.0"
+    }
+  ],
+  "session_path": "C:\\Users\\tanis\\Desktop\\GhostTrace\\.ghosttrace\\sessions\\gt_1215cfeb",
+  "notes": [
+    "Classified as an assertion failure (test/invariant), not an unexpected crash.",
+    "Suspicious values are heuristics based on captured locals \u2014 not proven root causes."
+  ]
+}

@@ -1,0 +1,158 @@
+{
+  "name": "ghosttrace",
+  "displayName": "GhostTrace",
+  "description": "Local-first Python runtime evidence — inline values, failure investigation, session timeline",
+  "version": "0.1.0",
+  "publisher": "ghosttrace",
+  "engines": {
+    "vscode": "^1.85.0"
+  },
+  "categories": [
+    "Debuggers",
+    "Testing",
+    "Other"
+  ],
+  "keywords": [
+    "python",
+    "debugging",
+    "trace",
+    "pytest",
+    "observability"
+  ],
+  "activationEvents": [
+    "onLanguage:python",
+    "workspaceContains:.ghosttrace/**"
+  ],
+  "main": "./out/extension.js",
+  "contributes": {
+    "commands": [
+      {
+        "command": "ghosttrace.refresh",
+        "title": "GhostTrace: Refresh Latest Session",
+        "icon": "$(refresh)"
+      },
+      {
+        "command": "ghosttrace.runCurrentFile",
+        "title": "GhostTrace: Run Current File",
+        "icon": "$(play)"
+      },
+      {
+        "command": "ghosttrace.showReport",
+        "title": "GhostTrace: Show Investigation Report"
+      },
+      {
+        "command": "ghosttrace.openFailureLocation",
+        "title": "GhostTrace: Jump to Failure Location"
+      },
+      {
+        "command": "ghosttrace.clearDecorations",
+        "title": "GhostTrace: Clear Inline Values"
+      },
+      {
+        "command": "ghosttrace.selectSession",
+        "title": "GhostTrace: Select Session"
+      }
+    ],
+    "viewsContainers": {
+      "activitybar": [
+        {
+          "id": "ghosttrace",
+          "title": "GhostTrace",
+          "icon": "media/ghosttrace.svg"
+        }
+      ]
+    },
+    "views": {
+      "ghosttrace": [
+        {
+          "id": "ghosttrace.sessions",
+          "name": "Sessions"
+        },
+        {
+          "id": "ghosttrace.failure",
+          "name": "Failure"
+        },
+        {
+          "id": "ghosttrace.variables",
+          "name": "Variables"
+        },
+        {
+          "id": "ghosttrace.timeline",
+          "name": "Timeline"
+        }
+      ]
+    },
+    "menus": {
+      "view/title": [
+        {
+          "command": "ghosttrace.refresh",
+          "when": "view == ghosttrace.sessions",
+          "group": "navigation"
+        },
+        {
+          "command": "ghosttrace.runCurrentFile",
+          "when": "view == ghosttrace.sessions",
+          "group": "navigation"
+        }
+      ],
+      "editor/title": [
+        {
+          "command": "ghosttrace.runCurrentFile",
+          "when": "resourceLangId == python",
+          "group": "navigation"
+        }
+      ]
+    },
+    "configuration": {
+      "title": "GhostTrace",
+      "properties": {
+        "ghosttrace.cliPath": {
+          "type": "string",
+          "default": "ghosttrace",
+          "description": "Path to the ghosttrace CLI executable"
+        },
+        "ghosttrace.autoDecorate": {
+          "type": "boolean",
+          "default": true,
+          "description": "Automatically show inline runtime values when a session is loaded"
+        },
+        "ghosttrace.pythonPath": {
+          "type": "string",
+          "default": "",
+          "description": "Optional Python interpreter used when spawning ghosttrace run (empty = PATH python)"
+        }
+      }
+    },
+    "colors": [
+      {
+        "id": "ghosttrace.inlineValue",
+        "description": "Color for GhostTrace inline runtime values",
+        "defaults": {
+          "dark": "#c084fc",
+          "light": "#7c3aed",
+          "highContrast": "#e9d5ff"
+        }
+      },
+      {
+        "id": "ghosttrace.failureLine",
+        "description": "Background highlight for failure source line",
+        "defaults": {
+          "dark": "#7f1d1d66",
+          "light": "#fecaca88",
+          "highContrast": "#991b1b99"
+        }
+      }
+    ]
+  },
+  "scripts": {
+    "vscode:prepublish": "npm run compile",
+    "compile": "tsc -p ./",
+    "watch": "tsc -watch -p ./",
+    "lint": "tsc --noEmit -p ./"
+  },
+  "devDependencies": {
+    "@types/node": "^20.11.0",
+    "@types/vscode": "^1.85.0",
+    "typescript": "^5.3.3"
+  }
+}

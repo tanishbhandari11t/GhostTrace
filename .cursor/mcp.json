@@ -1,0 +1,11 @@
+{
+  "mcpServers": {
+    "ghosttrace": {
+      "command": "C:\\Users\\tanis\\Desktop\\GhostTrace\\.venv\\Scripts\\python.exe",
+      "args": ["-m", "ghosttrace.mcp.server"],
+      "env": {
+        "GHOSTTRACE_SESSIONS": "C:\\Users\\tanis\\Desktop\\GhostTrace\\.ghosttrace\\sessions"
+      }
+    }
+  }
+}
